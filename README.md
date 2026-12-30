@@ -14,6 +14,16 @@ found item photos                      -> CLIP image encoder -> vectors
 cosine similarity                      -> ranked list of the closest photos
 ```
 
+## Dataset
+[MS-COCO 2017](https://cocodataset.org) (Lin et al., 2014): everyday photos, each with about 5 human-written captions.
+
+- **Classes used:** umbrella and backpack (common lost items), same selection as the 2020 version
+- **Found item photos:** the same 200 held-out test images as 2020
+- **Lost item descriptions:** the first COCO caption of each test image
+- **Download:** annotations from http://images.cocodataset.org/annotations/annotations_trainval2017.zip, `prepare_data.py` downloads the images by URL
+
+The images aren't stored in this repo. COCO annotations are licensed CC BY 4.0, images belong to their Flickr owners under their own licenses.
+
 ## What's new compared to 2020
 | | 2020 | This version |
 |---|---|---|
