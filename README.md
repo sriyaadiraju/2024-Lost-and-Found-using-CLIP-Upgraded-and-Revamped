@@ -44,14 +44,10 @@ python search.py text  "a black backpack with a red stripe"
 python search.py photo my_old_umbrella.jpg
 ```
 
-## Results (200 test photos)
-Recall@k = how often the correct photo is in the top k matches for its description. Same test photos and descriptions as the 2020 version.
+## Evaluation
+Same test as the 2020 version: each description is matched against the same 200 found item photos, scored with Recall@1, @5, @10 (is the right photo the top match, in the top 5, in the top 10), next to the same keyword baseline.
 
-| Method | R@1 | R@5 | R@10 |
-|---|---|---|---|
-| Keyword baseline (filter by "umbrella"/"backpack", random order) | _fill after run_ | _fill after run_ | _fill after run_ |
-| 2020: LSTM + attention GAN + ResNet-50 | _fill after run_ | _fill after run_ | _fill after run_ |
-| CLIP (ViT-B/32) | _fill after run_ | _fill after run_ | _fill after run_ |
+`clip_match.py` writes the scores to `clip_results.json`. With `--gan_results` it also writes `comparison.md`, a side by side table of the keyword baseline, the 2020 attention GAN and CLIP.
 
 ## References
 - Radford et al. *Learning Transferable Visual Models From Natural Language Supervision* (CLIP), 2021
